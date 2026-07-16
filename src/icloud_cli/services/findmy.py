@@ -30,7 +30,7 @@ class FindMyService:
             return []
 
         result = []
-        for device in devices.values():
+        for device in devices:
             status_data = device.status()
             location = device.location
 
@@ -157,13 +157,13 @@ class FindMyService:
         name_lower = name.lower()
 
         # Exact match first
-        for device in devices.values():
+        for device in devices:
             status = device.status()
             if status.get("name", "").lower() == name_lower:
                 return device
 
         # Partial match
-        for device in devices.values():
+        for device in devices:
             status = device.status()
             if name_lower in status.get("name", "").lower():
                 return device
